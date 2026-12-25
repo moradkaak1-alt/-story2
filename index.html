@@ -3,878 +3,210 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AJ INOX • هديتك الذكية ✨</title>
+  <title>AJ INOX • هديتك الذكية</title>
   <style>
     :root {
       --bg-grad: linear-gradient(180deg, #5d172b 0%, #2b0712 100%);
       --accent: #f39ab2;
       --accent-dark: #3d0d1b;
-      --font-main: system-ui, -apple-system, 'Cairo', sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: var(--font-main);
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg-grad);
       color: #ffffff;
       min-height: 100vh;
-      padding: 28px 16px 50px;
+      padding: 25px 15px 50px;
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
-      position: relative;
       transition: background 0.4s ease;
     }
-
-    .hearts-bg {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .floating-item {
-      position: absolute;
-      bottom: -30px;
-      opacity: 0.18;
-      animation: floatUp 11s linear infinite;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      20% { opacity: 0.35; }
-      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
-    }
-
-    .container {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      position: relative;
-      z-index: 1;
-    }
-
+    .container { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
     .card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 26px 20px;
+      border-radius: 24px;
+      padding: 24px 18px;
       text-align: center;
       backdrop-filter: blur(10px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
     }
-
-    .brand-logo {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #e5c158;
-      margin-bottom: 6px;
-    }
-
-    .video-wrapper {
-      width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #000;
-    }
-    .video-wrapper video {
-      width: 100%;
-      display: block;
-      max-height: 360px;
-      object-fit: cover;
-    }
-
-    .main-icon {
-      font-size: 36px;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: inline-block;
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-    }
-
-    .subtitle-en {
-      font-size: 12px;
-      letter-spacing: 3px;
-      opacity: 0.8;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .main-title {
-      font-size: 40px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .date {
-      font-size: 16px;
-      letter-spacing: 3px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .story-quote {
-      font-size: 17px;
-      line-height: 1.8;
-      opacity: 0.95;
-    }
-
-    .section-title {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .song-name {
-      font-size: 16px;
-      opacity: 0.88;
-      margin-bottom: 18px;
-    }
-
+    .brand-logo { font-size: 26px; font-weight: 800; letter-spacing: 3px; color: #e5c158; margin-bottom: 6px; }
+    .video-wrapper { width: 100%; border-radius: 16px; overflow: hidden; background: #000; }
+    .video-wrapper video { width: 100%; display: block; max-height: 360px; object-fit: cover; }
+    .main-icon { font-size: 36px; color: var(--accent); margin-bottom: 6px; display: inline-block; }
+    .main-title { font-size: 38px; font-weight: 800; margin-bottom: 8px; }
+    .date { font-size: 16px; letter-spacing: 2px; color: var(--accent); font-weight: 700; }
+    .story-quote { font-size: 17px; line-height: 1.8; }
+    .section-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
     .btn-primary {
-      display: inline-block;
-      width: 100%;
-      background: var(--accent);
-      color: var(--accent-dark);
-      border: none;
-      text-decoration: none;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 17px;
-      padding: 14px 28px;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: inline-block; width: 100%; background: var(--accent); color: var(--accent-dark);
+      border: none; text-decoration: none; font-weight: 800; font-size: 17px;
+      padding: 14px 24px; border-radius: 50px; cursor: pointer;
     }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .song-hint {
-      font-size: 12px;
-      opacity: 0.7;
-      margin-top: 10px;
-    }
-
-    .photos-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-top: 16px;
-    }
-
-    .photo-box {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 10px;
-    }
-
-    .photo-box img {
-      width: 100%;
-      border-radius: 14px;
-      display: block;
-    }
-
-    .love-caption {
-      margin-top: 12px;
-      margin-bottom: 4px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
+    .btn-primary:disabled { opacity: 0.6; }
+    .photos-list { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+    .photo-box { background: rgba(0, 0, 0, 0.22); border-radius: 16px; padding: 10px; }
+    .photo-box img { width: 100%; border-radius: 12px; display: block; }
+    .love-caption { margin-top: 10px; font-size: 17px; font-weight: 700; color: var(--accent); }
     .edit-bottom-btn {
-      margin-top: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      padding: 10px 24px;
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; padding: 10px 24px; border-radius: 50px; font-size: 14px; cursor: pointer;
     }
-
-    .form-group {
-      text-align: right;
-      margin-bottom: 15px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--accent);
-    }
+    .form-group { text-align: right; margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--accent); }
     .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(0, 0, 0, 0.28);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(0, 0, 0, 0.28);
+      color: #fff; font-size: 14px; outline: none;
     }
-
-    .pin-input {
-      text-align: center;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 8px;
-      direction: ltr;
-    }
-
-    .pin-error {
-      color: #ff9999;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 10px;
-      display: none;
-    }
-
-    .color-picker-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 8px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .color-picker-row input[type="color"] {
-      width: 44px;
-      height: 36px;
-      border: none;
-      background: none;
-      cursor: pointer;
-    }
-
+    .pin-input { text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 8px; direction: ltr; }
     .photo-upload-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.25);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-      text-align: right;
+      background: rgba(255, 255, 255, 0.05); border: 1px dashed rgba(255, 255, 255, 0.25);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
     }
-
-    .slot-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .btn-delete-media {
-      background: rgba(255, 75, 75, 0.25);
-      border: 1px solid rgba(255, 75, 75, 0.5);
-      color: #ffadad;
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-add-photo {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: 1px dashed var(--accent);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 11px;
-      border-radius: 14px;
-      cursor: pointer;
-      margin-bottom: 16px;
-    }
-
-    .preview-thumb {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      display: none;
-    }
-
-    .brand-footer {
-      margin-top: 14px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: rgba(255, 255, 255, 0.55);
-      text-align: center;
-      font-weight: 700;
-    }
-
-    .loader-screen {
-      justify-content: center;
-      align-items: center;
-      min-height: 80vh;
-      text-align: center;
-    }
-
+    .preview-thumb { width: 75px; height: 75px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; display: none; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <div class="hearts-bg" id="floatingBg"></div>
-
-  <div class="container loader-screen" id="loadingMode">
-    <div class="card">
-      <div class="brand-logo">AJ INOX</div>
-      <p style="font-size: 16px; margin-top: 10px;">جاري فتح هديتك الخاصة... ✨</p>
-    </div>
+  <div class="container" id="loadingMode" style="justify-content:center; min-height:80vh;">
+    <div class="card"><div class="brand-logo">AJ INOX</div><p>جاري فتح الهدية... ✨</p></div>
   </div>
 
-  <div class="container hidden" id="pinLockMode" style="justify-content: center; min-height: 82vh;">
+  <div class="container hidden" id="pinLockMode" style="justify-content:center; min-height:80vh;">
     <div class="card">
       <div class="brand-logo">AJ INOX</div>
-      <div style="font-size: 40px; margin: 10px 0;">🔒</div>
-      <h2 class="section-title">هدية خاصة محمية برمز</h2>
-      <p style="font-size: 14px; opacity: 0.85; margin-bottom: 20px;">
-        أدخل الرمز السري المكوّن من <b>4 أرقام</b> لفتح هديتك الخاصة.
-      </p>
-      <div class="form-group">
-        <input type="tel" id="pinEntryInput" maxlength="4" inputmode="numeric" class="form-control pin-input" placeholder="••••">
-      </div>
-      <button type="button" class="btn-primary" onclick="checkCustomerPin()">فتح الهدية ✨</button>
-      <p class="pin-error" id="pinErrorMsg">❌ الرمز السري غير صحيح، حاول مرة أخرى.</p>
-      <div class="brand-footer">AJ INOX</div>
+      <h2 class="section-title">🔒 هدية محمية برمز</h2>
+      <div class="form-group"><input type="tel" id="pinEntryInput" maxlength="4" class="form-control pin-input" placeholder="••••"></div>
+      <button type="button" class="btn-primary" onclick="checkPin()">فتح الهدية ✨</button>
     </div>
   </div>
 
   <div class="container hidden" id="viewMode">
-    <div class="card hidden" id="videoCard" style="padding: 10px;">
-      <div class="video-wrapper">
-        <video id="dispVideo" autoplay loop muted playsinline controls></video>
-      </div>
-    </div>
-
+    <div class="card hidden" id="videoCard" style="padding:10px;"><div class="video-wrapper"><video id="dispVideo" autoplay loop muted playsinline controls></video></div></div>
     <div class="card">
       <span class="main-icon" id="dispIcon">♥</span>
-      <div class="subtitle-en" id="dispSubEn">OUR STORY</div>
       <h1 class="main-title" id="dispTitle">حكايتنا</h1>
       <div class="date" id="dispDate">2025 • 02 • 18</div>
     </div>
-
-    <div class="card" id="songCard">
+    <div class="card">
       <h2 class="section-title">أغنيتنا 🎵</h2>
-      <p class="song-name" id="dispSongName">فوتي بعلاقة — حسام جنيد</p>
-      <a href="https://youtube.com" id="dispSongLink" target="_blank" class="btn-primary">
-        تشغيل الأغنية ❤️
-      </a>
-      <p class="song-hint">اضغط لتفتح الأغنية على يوتيوب</p>
+      <p id="dispSongName" style="margin-bottom:15px;">فوتي بعلاقة — حسام جنيد</p>
+      <a href="https://youtube.com" id="dispSongLink" target="_blank" class="btn-primary">تشغيل الأغنية ❤️</a>
     </div>
-
-    <div class="card hidden" id="photosCard">
-      <h2 class="section-title">ذكرياتنا 📸</h2>
-      <div class="photos-list" id="dispPhotosList"></div>
-    </div>
-
-    <div class="card hidden" id="messageCard">
-      <div style="font-size: 24px; color: var(--accent); margin-bottom: 8px;">💌</div>
-      <p class="story-quote" id="dispQuote">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</p>
-    </div>
-
-    <div style="text-align: center;">
-      <button type="button" class="edit-bottom-btn" onclick="requestEditMode()">⚙️ اضغط للتعديل</button>
-    </div>
-
-    <div class="brand-footer">AJ INOX • @atef_jned_inox</div>
-  </div>
-
-  <div class="container hidden" id="editMode">
+    <div class="card hidden" id="photosCard"><h2 class="section-title">ذكرياتنا 📸</h2><div class="photos-list" id="dispPhotosList"></div></div>
+    <div class="card hidden" id="messageCard"><p class="story-quote" id="dispQuote"></p></div>
+    <div style="text-align:center;"><button type="button" class="edit-bottom-btn" onclick="openEdit()">⚙️ تعديل الهدية</button></div>
+  </  <div class="container hidden" id="editMode">
     <div class="card">
       <div class="brand-logo">AJ INOX</div>
       <h2 class="section-title">صمّم هديتك الخاصة ✨</h2>
-
       <div class="form-group">
-        <label>🎬 أول شيء: أضف فيديو بأعلى الصفحة (اختياري)</label>
-        <div class="photo-upload-card">
-          <div class="slot-header">
-            <span id="videoStatus">اختر فيديو قصير من الاستوديو</span>
-            <button type="button" id="delVideoBtn" class="btn-delete-media hidden" onclick="deleteVideo()">🗑 حذف الفيديو</button>
-          </div>
-          <input type="file" id="inVideo" accept="video/*" onchange="handleVideo(this)" class="form-control">
-        </div>
+        <label>🎬 أول شيء: فيديو بأعلى الصفحة (اختياري)</label>
+        <input type="file" id="inVideo" accept="video/*" onchange="pickVideo(this)" class="form-control">
       </div>
-
       <div class="form-group">
-        <label>🎁 لمن الهدية / ما هي المناسبة؟</label>
-        <select id="inOccasion" class="form-control" onchange="selectOccasion()">
-          <option value="love">❤️ للحبيب / الحبيبة (رومانسية - عنابي ملكي)</option>
-          <option value="mom">🌸 للأم / عيد الأم (وردي دافئ وزهور)</option>
-          <option value="baby_boy">👶 لمولود جديد / بيبي ولد (سماوي لطيف)</option>
-          <option value="baby_girl">🎀 لمولودة جديدة / بيبي بنت (وردي ناعم)</option>
-          <option value="birthday">🎂 عيد ميلاد (ذهبي ملكي واحتفال)</option>
-          <option value="friend">🤝 لصديق / صديقة (كحلي عصري ونجوم)</option>
-          <option value="sibling">👑 للأخ / للأخت (زمردي راقي)</option>
-        </select>
+        <label>🔒 رمز سري 4 أرقام (اختياري)</label>
+        <input type="tel" id="inPin" maxlength="4" class="form-control pin-input" placeholder="••••">
       </div>
-
-      <div class="form-group">
-        <label>🎨 أو اختر أي لون خاص يعجبك بحرّية</label>
-        <div class="color-picker-row">
-          <input type="color" id="inCustomColor" value="#5d172b" onchange="applyCustomColor(this.value)">
-          <span style="font-size: 13px; opacity: 0.85;">اضغط على المربع لتغيير لون الخلفية بالكامل</span>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>🔒 ضع رمزاً سرياً لهديتك من 4 أرقام (اختياري)</label>
-        <input type="tel" id="inCustomerPin" maxlength="4" inputmode="numeric" class="form-control pin-input" style="font-size: 18px; letter-spacing: 6px;" placeholder="اتركه فارغاً لبدون قفل" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-      </div>
-
-      <div class="form-group">
-        <label>العنوان الرئيسي (يمكنك تغييره لأي عبارة)</label>
-        <input type="text" id="inTitle" class="form-control" value="حكايتنا">
-      </div>
-
-      <div class="form-group">
-        <label>التاريخ</label>
-        <input type="text" id="inDate" class="form-control" value="2025 • 02 • 18">
-      </div>
-
-      <div class="form-group">
-        <label>اسم الأغنية والمطرب</label>
-        <input type="text" id="inSongName" class="form-control" value="فوتي بعلاقة — حسام جنيد">
-      </div>
-
-      <div class="form-group">
-        <label>رابط الأغنية (يوتيوب)</label>
-        <input type="url" id="inSongLink" class="form-control" value="https://youtube.com">
-      </div>
-
-      <div class="form-group">
-        <label>📸 الصور الخاصة (تُحفظ مباشرة على القطعة)</label>
-        <div id="photoInputsContainer"></div>
-        <button type="button" class="btn-add-photo" onclick="addPhotoSlot()">+ إضافة صورة جديدة</button>
-      </div>
-
-      <div class="form-group">
-        <label>💌 آخر شيء: اكتب رسالتك أو إهداءك الخاص</label>
-        <textarea id="inQuote" rows="3" class="form-control" placeholder="اكتب رسالتك من القلب هنا...">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</textarea>
-      </div>
-
-      <button type="button" class="btn-primary" id="saveBtn" onclick="saveGiftToCloud()">حفظ الهدية على البطاقة ✨</button>
-      <div class="brand-footer">AJ INOX</div>
+      <div class="form-group"><label>العنوان</label><input type="text" id="inTitle" class="form-control" value="حكايتنا"></div>
+      <div class="form-group"><label>التاريخ</label><input type="text" id="inDate" class="form-control" value="2025 • 02 • 18"></div>
+      <div class="form-group"><label>اسم الأغنية</label><input type="text" id="inSongName" class="form-control" value="فوتي بعلاقة — حسام جنيد"></div>
+      <div class="form-group"><label>رابط الأغنية</label><input type="url" id="inSongLink" class="form-control" value="https://youtube.com"></div>
+      <div class="form-group"><label>📸 الصور</label><div id="photoSlotsBox"></div></div>
+      <div class="form-group"><label>💌 آخر شيء: رسالتك</label><textarea id="inQuote" rows="2" class="form-control">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</textarea></div>
+      <button type="button" class="btn-primary" id="saveBtn" onclick="saveCloud()">حفظ الهدية على القطعة ✨</button>
     </div>
   </div>
-
   <script>
-    var BUCKET = "https://" + "kvdb.io/A2x9kLpQ8mN4vR7wZ1yT5c";
-    var urlParams = new URLSearchParams(window.location.search);
-    var cardId = (urlParams.get('id') || '1').replace(/[^a-zA-Z0-9_-]/g, '');
+    var cid = (new URLSearchParams(location.search).get('id') || '1').replace(/[^a-zA-Z0-9_-]/g, '');
+    var db = "https://" + "aj-inox-default-rtdb" + "about:sanitized" + cid + ".json";
+    var gData = null, vidFile = null, vidUrl = null;
+    var slots = [{ img: null, cap: 'أنا بحبك ❤️' }, { img: null, cap: 'أنا بحبك ❤️' }, { img: null, cap: 'أنا بحبك ❤️' }];
 
-    var occasions = {
-      love: {
-        bg: 'linear-gradient(180deg, #5d172b 0%, #2b0712 100%)',
-        accent: '#f39ab2', dark: '#3d0d1b', icon: '♥', subEn: 'OUR STORY',
-        title: 'حكايتنا', quote: 'من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي',
-        particles: ['♥', '✨', '❤'], defaultCap: 'أنا بحبك ❤️'
-      },
-      mom: {
-        bg: 'linear-gradient(180deg, #7a2848 0%, #3b0f21 100%)',
-        accent: '#ffb8d1', dark: '#4a1228', icon: '🌸', subEn: 'TO MY QUEEN',
-        title: 'أمي الغالية', quote: 'يا ست الحبايب، وجودك بحياتي هو أكبر نعمة وأمان',
-        particles: ['🌸', '♥', '🌷'], defaultCap: 'الله يخليلنا ياكي يا أمي 🌸'
-      },
-      baby_boy: {
-        bg: 'linear-gradient(180deg, #1b4f72 0%, #0e2a40 100%)',
-        accent: '#85c1e9', dark: '#0b2538', icon: '👶', subEn: 'WELCOME LITTLE PRINCE',
-        title: 'أجمل مولود', quote: 'نوّرت دنيتنا بقدومك يا أميرنا الصغير، ربي يحميك ويجعلك من الصالحين',
-        particles: ['⭐', '☁️', '🧸', '🍼'], defaultCap: 'نورت حياتنا يا صغيري 👶💙'
-      },
-      baby_girl: {
-        bg: 'linear-gradient(180deg, #883955 0%, #451828 100%)',
-        accent: '#f8bbd0', dark: '#4a1528', icon: '🎀', subEn: 'WELCOME LITTLE PRINCESS',
-        title: 'أميرتنا الصغيرة', quote: 'أشرقت الدنيا بقدومك يا أجمل بنوتة، ربي يحفظك ويسعد أيامك',
-        particles: ['🎀', '🌸', '✨', '🧸'], defaultCap: 'أجمل بنوتة بالدنيا 🎀💗'
-      },
-      birthday: {
-        bg: 'linear-gradient(180deg, #3b2d18 0%, #140f07 100%)',
-        accent: '#f5cb5c', dark: '#241a0b', icon: '🎂', subEn: 'HAPPY BIRTHDAY',
-        title: 'عيد ميلاد سعيد', quote: 'كل عام وأنت بألف خير، عقبال سنين مليانة فرح ونجاح وتحقيق أمنيات',
-        particles: ['🎈', '✨', '🎂', '🎉'], defaultCap: 'كل عام وأنت بخير 🎂✨'
-      },
-      friend: {
-        bg: 'linear-gradient(180deg, #16325b 0%, #09152b 100%)',
-        accent: '#9bc4ff', dark: '#0b1b36', icon: '🤝', subEn: 'BEST FRIENDS',
-        title: 'رفيق العمر', quote: 'الصداقة الحقيقية هي أن تكون معي في كل لحظة، شكراً لوجودك دائماً',
-        particles: ['⭐', '✨', '💫'], defaultCap: 'أجمل ذكريات سوا ✨'
-      },
-      sibling: {
-        bg: 'linear-gradient(180deg, #134e3a 0%, #06241a 100%)',
-        accent: '#8ce3c0', dark: '#072b1f', icon: '👑', subEn: 'MY SOULMATE',
-        title: 'سندي وحبيبي', quote: 'وجودك بحياتي قوة وفرح ما بينوصف، ربي يديمك سند إلي طول العمر',
-        particles: ['✨', '👑', '💫'], defaultCap: 'ربي يديمك نعمة بحياتي 👑'
-      }
-    };
-
-    var currentBgGrad = occasions.love.bg;
-    var currentAccent = occasions.love.accent;
-    var currentDark = occasions.love.dark;
-    var currentIcon = occasions.love.icon;
-    var currentSubEn = occasions.love.subEn;
-    var loadedGiftData = null;
-    var savedVideoUrl = null;
-    var selectedVideoFile = null;
-
-    var photoSlots = [
-      { img: null, cap: 'أنا بحبك ❤️' },
-      { img: null, cap: 'أنا بحبك ❤️' },
-      { img: null, cap: 'أنا بحبك ❤️' }
-    ];
-
-    function updateFloatingParticles(symbols) {
-      var bg = document.getElementById('floatingBg');
-      bg.innerHTML = '';
-      for (var i = 0; i < 12; i++) {
-        var el = document.createElement('div');
-        el.className = 'floating-item';
-        el.innerText = symbols[i % symbols.length];
-        el.style.left = (Math.random() * 95) + '%';
-        el.style.fontSize = (16 + Math.random() * 16) + 'px';
-        el.style.animationDuration = (8 + Math.random() * 6) + 's';
-        el.style.animationDelay = (Math.random() * 4) + 's';
-        bg.appendChild(el);
+    function drawSlots() {
+      var b = document.getElementById('photoSlotsBox'); b.innerHTML = '';
+      for (var i = 0; i < slots.length; i++) {
+        b.innerHTML += '<div class="photo-upload-card"><input type="file" accept="image/*" onchange="readImg(this,' + i + ')" class="form-control" style="margin-bottom:6px;"><img class="preview-thumb" src="' + (slots[i].img || '') + '" style="display:' + (slots[i].img ? 'block' : 'none') + ';"><input type="text" oninput="slots[' + i + '].cap=this.value" class="form-control" value="' + slots[i].cap + '"></div>';
       }
     }
-
-    function applyColors(bg, accent, dark) {
-      currentBgGrad = bg;
-      currentAccent = accent;
-      currentDark = dark;
-      document.documentElement.style.setProperty('--bg-grad', bg);
-      document.documentElement.style.setProperty('--accent', accent);
-      document.documentElement.style.setProperty('--accent-dark', dark);
+    function pickVideo(el) { if (el.files[0]) vidFile = el.files[0]; }
+    function readImg(el, idx) {
+      var f = el.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function(e) {
+        var im = new Image();
+        im.onload = function() {
+          var c = document.createElement('canvas'), s = Math.min(1, 550 / im.width);
+          c.width = im.width * s; c.height = im.height * s;
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          slots[idx].img = c.toDataURL('image/jpeg', 0.68); drawSlots();
+        }; im.src = e.target.result;
+      }; r.readAsDataURL(f);
     }
-
-    function selectOccasion() {
-      var key = document.getElementById('inOccasion').value;
-      var occ = occasions[key] || occasions.love;
-      applyColors(occ.bg, occ.accent, occ.dark);
-      currentIcon = occ.icon;
-      currentSubEn = occ.subEn;
-      document.getElementById('inTitle').value = occ.title;
-      document.getElementById('inQuote').value = occ.quote;
-      updateFloatingParticles(occ.particles);
-      for (var i = 0; i < photoSlots.length; i++) {
-        if (!photoSlots[i].img) photoSlots[i].cap = occ.defaultCap;
+    async function saveCloud() {
+      var btn = document.getElementById('saveBtn'); btn.innerText = 'جاري الحفظ... ⏳'; btn.disabled = true;
+      if (vidFile) {
+        try {
+          var fd = new FormData(); fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', vidFile);
+          var vr = await fetch('https://' + 'catbox.moe/user/api.php', { method: 'POST', body: fd });
+          if (vr.ok) vidUrl = (await vr.text()).trim();
+        } catch (e) {}
       }
-      renderPhotoInputs();
-    }
-
-    function applyCustomColor(hex) {
-      var grad = 'linear-gradient(180deg, ' + hex + ' 0%, #12090d 100%)';
-      applyColors(grad, '#ffd1dc', '#1f0b12');
-    }
-
-    function handleVideo(input) {
-      var file = input.files[0];
-      if (!file) return;
-      if (file.size > 15 * 1024 * 1024) {
-        alert('⚠️ يرجى اختيار فيديو قصير أقل من 15 ميجابايت.');
-        input.value = '';
-        return;
-      }
-      selectedVideoFile = file;
-      document.getElementById('videoStatus').innerText = '✅ تم اختيار الفيديو';
-      document.getElementById('delVideoBtn').classList.remove('hidden');
-    }
-
-    function deleteVideo() {
-      selectedVideoFile = null;
-      savedVideoUrl = null;
-      document.getElementById('inVideo').value = '';
-      document.getElementById('videoStatus').innerText = 'اختر فيديو قصير من الاستوديو';
-      document.getElementById('delVideoBtn').classList.add('hidden');
-    }
-
-    async function uploadVideoCloud(file) {
-      try {
-        var fd = new FormData();
-        fd.append('reqtype', 'fileupload');
-        fd.append('fileToUpload', file);
-        var res = await fetch('https://' + 'catbox.moe/user/api.php', { method: 'POST', body: fd });
-        if (res.ok) {
-          var txt = await res.text();
-          if (txt && txt.indexOf('http') === 0) return txt.trim();
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function renderPhotoInputs() {
-      var container = document.getElementById('photoInputsContainer');
-      container.innerHTML = '';
-      for (var idx = 0; idx < photoSlots.length; idx++) {
-        var slot = photoSlots[idx];
-        var card = document.createElement('div');
-        card.className = 'photo-upload-card';
-        var actionBtn = '';
-        if (slot.img) {
-          actionBtn = '<button type="button" class="btn-delete-media" onclick="clearPhotoImage(' + idx + ')">🗑 حذف الصورة</button>';
-        } else if (idx >= 3) {
-          actionBtn = '<button type="button" class="btn-delete-media" onclick="removePhotoSlot(' + idx + ')">✕ إزالة</button>';
-        }
-
-        card.innerHTML =
-          '<div class="slot-header"><span>صورة رقم ' + (idx + 1) + '</span>' + actionBtn + '</div>' +
-          '<input type="file" accept="image/*" onchange="handleImage(this, ' + idx + ')" class="form-control" style="margin-bottom:8px;">' +
-          '<img class="preview-thumb" src="' + (slot.img || '') + '" style="display:' + (slot.img ? 'block' : 'none') + ';">' +
-          '<input type="text" oninput="photoSlots[' + idx + '].cap = this.value" class="form-control" placeholder="اكتب عبارة تحت الصورة..." value="' + (slot.cap || '') + '">';
-        container.appendChild(card);
-      }
-    }
-
-    function clearPhotoImage(idx) {
-      photoSlots[idx].img = null;
-      renderPhotoInputs();
-    }
-
-    function addPhotoSlot() {
-      var key = document.getElementById('inOccasion').value;
-      var defCap = (occasions[key] || occasions.love).defaultCap;
-      photoSlots.push({ img: null, cap: defCap });
-      renderPhotoInputs();
-    }
-
-    function removePhotoSlot(idx) {
-      photoSlots.splice(idx, 1);
-      renderPhotoInputs();
-    }
-
-    function handleImage(input, index) {
-      var file = input.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        var img = new Image();
-        img.onload = function() {
-          var canvas = document.createElement('canvas');
-          var maxW = 550;
-          var scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          photoSlots[index].img = canvas.toDataURL('image/jpeg', 0.68);
-          renderPhotoInputs();
-        };
-        img.src = e.target.result;
+      var d = {
+        pin: document.getElementById('inPin').value.trim(), vid: vidUrl,
+        t: document.getElementById('inTitle').value, dt: document.getElementById('inDate').value,
+        sn: document.getElementById('inSongName').value, sl: document.getElementById('inSongLink').value,
+        q: document.getElementById('inQuote').value, ph: slots.filter(function(x) { return x.img; })
       };
-      reader.readAsDataURL(file);
-    }
-
-    async function saveGiftToCloud() {
-      var pinVal = document.getElementById('inCustomerPin').value.trim();
-      if (pinVal.length > 0 && pinVal.length < 4) {
-        alert('يرجى إدخال 4 أرقام كاملة للرمز السري، أو ترك الخانة فارغة.');
-        return;
-      }
-
-      var btn = document.getElementById('saveBtn');
-      btn.innerText = 'جاري حفظ الهدية على القطعة... ⏳';
-      btn.disabled = true;
-
-      if (selectedVideoFile) {
-        var vidUrl = await uploadVideoCloud(selectedVideoFile);
-        if (vidUrl) {
-          savedVideoUrl = vidUrl;
-          selectedVideoFile = null;
-        }
-      }
-
-      var validPhotos = [];
-      for (var i = 0; i < photoSlots.length; i++) {
-        if (photoSlots[i].img) validPhotos.push(photoSlots[i]);
-      }
-
-      var data = {
-        occasion: document.getElementById('inOccasion').value,
-        bgGrad: currentBgGrad,
-        accent: currentAccent,
-        dark: currentDark,
-        icon: currentIcon,
-        subEn: currentSubEn,
-        pin: pinVal,
-        videoUrl: savedVideoUrl,
-        title: document.getElementById('inTitle').value || 'حكايتنا',
-        date: document.getElementById('inDate').value,
-        quote: document.getElementById('inQuote').value,
-        songName: document.getElementById('inSongName').value,
-        songLink: document.getElementById('inSongLink').value,
-        photos: validPhotos
-      };
-
       try {
-        await fetch(BUCKET + '/card_' + cardId, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-      } catch (e) {}
-
-      try { localStorage.setItem('aj_card_' + cardId, JSON.stringify(data)); } catch (e) {}
-
-      loadedGiftData = data;
-      renderView(data);
-      btn.innerText = 'حفظ الهدية على البطاقة ✨';
-      btn.disabled = false;
-      alert('✅ تم حفظ هديتك بنجاح! الآن أي هاتف يلمس القطعة ستفتح له هديتك فوراً.');
+        await fetch(db, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        gData = d; showView(d); alert('✅ تم الحفظ بنجاح!');
+      } catch (e) { alert('❌ تأكد من الإنترنت أو تشغيل VPN'); }
+      btn.innerText = 'حفظ الهدية على القطعة ✨'; btn.disabled = false;
     }
-
-    function checkCustomerPin() {
-      var entered = document.getElementById('pinEntryInput').value.trim();
-      var err = document.getElementById('pinErrorMsg');
-      if (loadedGiftData && entered === loadedGiftData.pin) {
-        err.style.display = 'none';
-        document.getElementById('pinEntryInput').value = '';
-        document.getElementById('pinLockMode').classList.add('hidden');
-        renderView(loadedGiftData);
-      } else {
-        err.style.display = 'block';
-      }
+    function checkPin() {
+      if (gData && document.getElementById('pinEntryInput').value === gData.pin) {
+        document.getElementById('pinLockMode').classList.add('hidden'); showView(gData);
+      } else alert('❌ رمز خاطئ');
     }
-
-    function renderView(data) {
-      applyColors(data.bgGrad, data.accent, data.dark);
-
-      var videoCard = document.getElementById('videoCard');
-      var dispVideo = document.getElementById('dispVideo');
-      if (data.videoUrl) {
-        dispVideo.src = data.videoUrl;
-        videoCard.classList.remove('hidden');
-        dispVideo.play().catch(function() {});
-      } else {
-        dispVideo.pause();
-        dispVideo.src = '';
-        videoCard.classList.add('hidden');
-      }
-
-      document.getElementById('dispIcon').innerText = data.icon || '♥';
-      document.getElementById('dispSubEn').innerText = data.subEn || 'OUR STORY';
-      document.getElementById('dispTitle').innerText = data.title || 'حكايتنا';
-      document.getElementById('dispDate').innerText = data.date || '';
-
-      var occ = occasions[data.occasion] || occasions.love;
-      updateFloatingParticles(occ.particles);
-
-      document.getElementById('dispSongName').innerText = data.songName || '';
-      document.getElementById('dispSongLink').href = data.songLink || 'https://youtube.com';
-
-      var photosList = document.getElementById('dispPhotosList');
-      photosList.innerHTML = '';
-      var hasPhotos = false;
-      var ph = data.photos || [];
-      for (var i = 0; i < ph.length; i++) {
-        if (ph[i].img) {
-          hasPhotos = true;
-          var box = document.createElement('div');
-          box.className = 'photo-box';
-          box.innerHTML = '<img src="' + ph[i].img + '"><p class="love-caption">' + (ph[i].cap || '') + '</p>';
-          photosList.appendChild(box);
-        }
-      }
-
-      var photosCard = document.getElementById('photosCard');
-      if (hasPhotos) photosCard.classList.remove('hidden');
-      else photosCard.classList.add('hidden');
-
-      var messageCard = document.getElementById('messageCard');
-      if (data.quote && data.quote.trim() !== '') {
-        document.getElementById('dispQuote').innerText = data.quote;
-        messageCard.classList.remove('hidden');
-      } else {
-        messageCard.classList.add('hidden');
-      }
-
+    function showView(d) {
+      if (d.vid) { document.getElementById('dispVideo').src = d.vid; document.getElementById('videoCard').classList.remove('hidden'); }
+      document.getElementById('dispTitle').innerText = d.t || 'حكايتنا';
+      document.getElementById('dispDate').innerText = d.dt || '';
+      document.getElementById('dispSongName').innerText = d.sn || '';
+      document.getElementById('dispSongLink').href = d.sl || 'https://youtube.com';
+      var pl = document.getElementById('dispPhotosList'); pl.innerHTML = '';
+      (d.ph || []).forEach(function(p) { pl.innerHTML += '<div class="photo-box"><img src="' + p.img + '"><p class="love-caption">' + p.cap + '</p></div>'; });
+      if ((d.ph || []).length) document.getElementById('photosCard').classList.remove('hidden');
+      if (d.q) { document.getElementById('dispQuote').innerText = d.q; document.getElementById('messageCard').classList.remove('hidden'); }
       document.getElementById('loadingMode').classList.add('hidden');
-      document.getElementById('pinLockMode').classList.add('hidden');
       document.getElementById('editMode').classList.add('hidden');
       document.getElementById('viewMode').classList.remove('hidden');
-      window.scrollTo(0, 0);
     }
-
-    function requestEditMode() {
-      if (loadedGiftData && loadedGiftData.pin && loadedGiftData.pin.length === 4) {
-        var ask = prompt('أدخل الرمز السري (4 أرقام) للتعديل:');
-        if (ask !== loadedGiftData.pin) {
-          alert('❌ الرمز السري غير صحيح!');
-          return;
-        }
-      }
+    function openEdit() {
+      if (gData && gData.pin && prompt('أدخل الرمز السري:') !== gData.pin) return alert('❌ رمز خاطئ');
       document.getElementById('viewMode').classList.add('hidden');
       document.getElementById('editMode').classList.remove('hidden');
-      window.scrollTo(0, 0);
     }
-
-    function applyLoadedData(data) {
-      loadedGiftData = data;
-      savedVideoUrl = data.videoUrl || null;
-      if (savedVideoUrl) {
-        document.getElementById('videoStatus').innerText = '✅ يوجد فيديو محفوظ';
-        document.getElementById('delVideoBtn').classList.remove('hidden');
-      }
-      document.getElementById('inOccasion').value = data.occasion || 'love';
-      document.getElementById('inCustomerPin').value = data.pin || '';
-      document.getElementById('inTitle').value = data.title || 'حكايتنا';
-      document.getElementById('inDate').value = data.date || '';
-      document.getElementById('inQuote').value = data.quote || '';
-      document.getElementById('inSongName').value = data.songName || '';
-      document.getElementById('inSongLink').value = data.songLink || '';
-      currentBgGrad = data.bgGrad || currentBgGrad;
-      currentAccent = data.accent || currentAccent;
-      currentDark = data.dark || currentDark;
-      currentIcon = data.icon || currentIcon;
-      currentSubEn = data.subEn || currentSubEn;
-
-      if (data.photos && data.photos.length) {
-        photoSlots = data.photos.slice();
-        while (photoSlots.length < 3) photoSlots.push({ img: null, cap: 'أنا بحبك ❤️' });
-        renderPhotoInputs();
-      }
-
-      if (data.pin && data.pin.length === 4) {
-        applyColors(data.bgGrad, data.accent, data.dark);
-        document.getElementById('loadingMode').classList.add('hidden');
-        document.getElementById('pinLockMode').classList.remove('hidden');
-      } else {
-        renderView(data);
-      }
-    }
-
     window.onload = async function() {
-      updateFloatingParticles(occasions.love.particles);
-      renderPhotoInputs();
-
+      drawSlots();
       try {
-        var res = await fetch(BUCKET + '/card_' + cardId + '?t=' + Date.now());
-        if (res.ok) {
-          var cloudData = await res.json();
-          if (cloudData && cloudData.title) {
-            applyLoadedData(cloudData);
-            return;
-          }
+        var r = await fetch(db); var d = await r.json();
+        if (d && d.t) {
+          gData = d; vidUrl = d.vid || null;
+          document.getElementById('inPin').value = d.pin || '';
+          document.getElementById('inTitle').value = d.t || '';
+          document.getElementById('inDate').value = d.dt || '';
+          document.getElementById('inSongName').value = d.sn || '';
+          document.getElementById('inSongLink').value = d.sl || '';
+          document.getElementById('inQuote').value = d.q || '';
+          if (d.ph && d.ph.length) { slots = d.ph; while (slots.length < 3) slots.push({ img: null, cap: 'أنا بحبك ❤️' }); drawSlots(); }
+          document.getElementById('loadingMode').classList.add('hidden');
+          if (d.pin) document.getElementById('pinLockMode').classList.remove('hidden'); else showView(d);
+          return;
         }
       } catch (e) {}
-
       document.getElementById('loadingMode').classList.add('hidden');
       document.getElementById('editMode').classList.remove('hidden');
     };
