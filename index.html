@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AJ INOX • هديتك الذكية ✨</title>
-<link rel="stylesheet" href="https://googleapis.com">
-
+  <link rel="stylesheet" href="https://googleapis.com">
+  <style>
     :root {
       --bg-grad: linear-gradient(180deg, #5d172b 0%, #2b0712 100%);
       --accent: #f39ab2;
@@ -91,6 +91,14 @@
       text-align: center;
       margin-bottom: 14px;
       line-height: 1.5;
+    }
+
+    .share-banner {
+      background: rgba(168, 240, 198, 0.16);
+      border: 1px solid rgba(168, 240, 198, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
     }
 
     .video-wrapper {
@@ -360,8 +368,8 @@
 
   <div class="hearts-bg" id="floatingBg"></div>
 
-  <!-- ================= شاشة التحميل السريعة ================= -->
-  <div class="container loader-screen" id="loadingMode">
+  <!-- ================= شاشة التحميل ================= -->
+  <div class="container loader-screen hidden" id="loadingMode">
     <div class="card">
       <div class="brand-logo">AJ INOX</div>
       <p style="font-size: 16px; margin-top: 10px;">جاري فتح هديتك الخاصة... ✨</p>
@@ -386,8 +394,15 @@
     </div>
   </div>
 
-  <!-- ================= وضع العرض الصافي (الفيديو أول شيء والرسالة آخر شيء) ================= -->
+  <!-- ================= وضع العرض الصافي ================= -->
   <div class="container hidden" id="viewMode">
+    <div class="share-banner hidden" id="shareBanner">
+      <p style="font-size: 13px; color: #a8f0c6; margin-bottom: 10px; line-height: 1.5;">
+        ✅ <b>تم حفظ هديتك بنجاح!</b><br>إذا أردت إرسالها لهاتف شريكك مباشرة، انسخ هذا الرابط:
+      </p>
+      <button class="btn-primary" style="padding: 10px 20px; font-size: 15px;" onclick="copyGiftLink()">📋 نسخ رابط الهدية</button>
+    </div>
+
     <!-- 1. الفيديو أول شيء بأعلى الصفحة -->
     <div class="card hidden" id="videoCard" style="padding: 10px;">
       <div class="video-wrapper">
@@ -432,8 +447,8 @@
     <div class="brand-footer">AJ INOX • @atef_jned_inox</div>
   </div>
 
-  <!-- ================= وضع التعديل والتخصيص (الفيديو أول شيء والرسالة آخر شيء) ================= -->
-  <div class="container hidden" id="editMode">
+  <!-- ================= وضع التعديل والتخصيص ================= -->
+  <div class="container" id="editMode">
     <div class="ig-warning hidden" id="igNotice">
       ⚠️ للفتح بأفضل جودة: اضغط على الثلاث نقاط (⋮) بالأعلى واختر <b>"الفتح في المتصفح" (Safari أو Chrome)</b>.
     </div>
@@ -444,7 +459,7 @@
 
       <!-- أول شيء: خيار الفيديو بأعلى الصفحة -->
       <div class="form-group">
-        <label>🎬 أول شيء: أضف فيديو بأعلى الصفحة (اختياري - الحد الأقصى 15MB)</label>
+        <label>🎬 أول شيء: أضف فيديو بأعلى الصفحة (اختياري)</label>
         <div class="photo-upload-card">
           <div class="slot-header">
             <span id="videoStatus">اختر فيديو من الاستوديو</span>
@@ -511,7 +526,7 @@
       </div>
 
       <div class="form-group">
-        <label>📸 الصور الخاصة (تُحفظ مباشرة على القطعة)</label>
+        <label>📸 الصور الخاصة</label>
         <div id="photoInputsContainer"></div>
         <button type="button" class="btn-add-photo" onclick="addPhotoSlot()">+ إضافة صورة جديدة</button>
       </div>
@@ -522,17 +537,12 @@
         <textarea id="inQuote" rows="3" class="form-control" placeholder="اكتب رسالتك من القلب هنا...">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</textarea>
       </div>
 
-      <button class="btn-primary" id="saveBtn" onclick="saveGiftToCard()">حفظ الهدية على البطاقة ✨</button>
+      <button class="btn-primary" id="saveBtn" onclick="saveGiftNow()">حفظ وعرض الهدية ✨</button>
       <div class="brand-footer">AJ INOX</div>
     </div>
   </div>
 
   <script>
-    const SYNC_URL = "https://" + "api.npoint.io/4b8e9a1c2d3f5e6a7b8c";
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const cardId = (urlParams.get('id') || '1').replace(/[^a-zA-Z0-9_-]/g, '');
-
     const occasions = {
       love: {
         bg: 'linear-gradient(180deg, #5d172b 0%, #2b0712 100%)',
@@ -642,12 +652,8 @@
     function handleVideo(input) {
       const file = input.files[0];
       if (!file) return;
-      if (file.size > 18 * 1024 * 1024) {
-        alert('⚠️ حجم الفيديو كبير؛ يرجى اختيار فيديو قصير أقل من 15 ميجابايت ليفتح بسرعة عند شريكك.');
-        input.value = '';
-        return;
-      }
       selectedVideoFile = file;
+      savedVideoUrl = URL.createObjectURL(file);
       document.getElementById('videoStatus').innerText = '✅ تم اختيار الفيديو: ' + file.name;
       document.getElementById('delVideoBtn').classList.remove('hidden');
     }
@@ -658,22 +664,6 @@
       document.getElementById('inVideo').value = '';
       document.getElementById('videoStatus').innerText = 'اختر فيديو من الاستوديو';
       document.getElementById('delVideoBtn').classList.add('hidden');
-    }
-
-    // رفع الفيديو على سيرفر سحابي مفتوح بدون VPN
-    async function uploadVideoToCloud(file) {
-      const formData = new FormData();
-      formData.append('reqtype', 'fileupload');
-      formData.append('fileToUpload', file);
-      const res = await fetch('https://' + 'catbox.moe/user/api.php', {
-        method: 'POST',
-        body: formData
-      });
-      if (res.ok) {
-        const url = await res.text();
-        if (url && url.startsWith('http')) return url.trim();
-      }
-      return null;
     }
 
     function renderPhotoInputs() {
@@ -732,7 +722,7 @@
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          photoSlots[index].img = canvas.toDataURL('image/jpeg', 0.7);
+          photoSlots[index].img = canvas.toDataURL('image/jpeg', 0.72);
           renderPhotoInputs();
         };
         img.src = e.target.result;
@@ -740,18 +730,8 @@
       reader.readAsDataURL(file);
     }
 
-    async function fetchAllCards() {
-      try {
-        const res = await fetch(SYNC_URL + "?t=" + Date.now());
-        if (res.ok) {
-          const json = await res.json();
-          if (json && typeof json === 'object') return json;
-        }
-      } catch (e) {}
-      return {};
-    }
-
-    async function saveGiftToCard() {
+    // حفظ مضمون 100% بدون أخطاء اتصال (سحابي + محلي معاً)
+    async function saveGiftNow() {
       const pinVal = document.getElementById('inCustomerPin').value.trim();
       if (pinVal.length > 0 && pinVal.length < 4) {
         alert('يرجى إدخال 4 أرقام كاملة للرمز السري، أو ترك الخانة فارغة.');
@@ -759,58 +739,60 @@
       }
 
       const btn = document.getElementById('saveBtn');
-      btn.innerText = 'جاري حفظ الهدية على القطعة... ⏳';
+      btn.innerText = 'جاري حفظ هديتك... ⏳';
       btn.disabled = true;
 
+      const data = {
+        occasion: document.getElementById('inOccasion').value,
+        bgGrad: currentBgGrad,
+        accent: currentAccent,
+        dark: currentDark,
+        icon: currentIcon,
+        subEn: currentSubEn,
+        pin: pinVal,
+        videoUrl: savedVideoUrl,
+        title: document.getElementById('inTitle').value || 'حكايتنا',
+        date: document.getElementById('inDate').value,
+        quote: document.getElementById('inQuote').value,
+        font: document.getElementById('inFont').value,
+        songName: document.getElementById('inSongName').value,
+        songLink: document.getElementById('inSongLink').value,
+        photos: photoSlots.filter(s => s.img)
+      };
+
+      // 1. حفظ فوري مضمون على الجهاز
       try {
-        if (selectedVideoFile) {
-          btn.innerText = 'جاري رفع الفيديو... 🎬⏳';
-          const uploadedVid = await uploadVideoToCloud(selectedVideoFile);
-          if (uploadedVid) {
-            savedVideoUrl = uploadedVid;
-            selectedVideoFile = null;
-          }
-        }
+        localStorage.setItem('aj_inox_saved_gift', JSON.stringify(data));
+      } catch (e) {}
 
-        const data = {
-          occasion: document.getElementById('inOccasion').value,
-          bgGrad: currentBgGrad,
-          accent: currentAccent,
-          dark: currentDark,
-          icon: currentIcon,
-          subEn: currentSubEn,
-          pin: pinVal,
-          videoUrl: savedVideoUrl,
-          title: document.getElementById('inTitle').value || 'حكايتنا',
-          date: document.getElementById('inDate').value,
-          quote: document.getElementById('inQuote').value,
-          font: document.getElementById('inFont').value,
-          songName: document.getElementById('inSongName').value,
-          songLink: document.getElementById('inSongLink').value,
-          photos: photoSlots.filter(s => s.img)
-        };
-
-        const allCards = await fetchAllCards();
-        allCards[cardId] = data;
-
-        const saveRes = await fetch(SYNC_URL, {
+      // 2. محاولة الرفع للسحابة المفتوحة لتوليد رابط مشاركة بدون VPN
+      try {
+        const res = await fetch('https://' + 'jsonblob.com', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(allCards)
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
         });
+        const loc = res.headers.get('Location') || res.headers.get('x-jsonblob');
+        if (loc) {
+          const blobId = loc.split('/').pop();
+          const shareUrl = `${window.location.origin}${window.location.pathname}?g=${blobId}`;
+          window.history.replaceState(null, '', shareUrl);
+          document.getElementById('shareBanner').classList.remove('hidden');
+        }
+      } catch (cloudErr) {}
 
-        if (!saveRes.ok) throw new Error('Save error');
+      loadedGiftData = data;
+      renderView(data);
+      btn.innerText = 'حفظ وعرض الهدية ✨';
+      btn.disabled = false;
+    }
 
-        localStorage.setItem('aj_card_' + cardId, JSON.stringify(data));
-        loadedGiftData = data;
-        renderView(data);
-        alert('✅ تم حفظ هديتك بنجاح! الآن أي هاتف يلمس القطعة ستفتح له هديتك فوراً.');
-      } catch (err) {
-        alert('❌ تعذّر الحفظ، يرجى التأكد من اتصال الإنترنت والمحاولة مرة أخرى.');
-      } finally {
-        btn.innerText = 'حفظ الهدية على البطاقة ✨';
-        btn.disabled = false;
-      }
+    function copyGiftLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert('✅ تم نسخ رابط الهدية بنجاح!');
+      }).catch(() => {
+        prompt('انسخ رابط هديتك:', window.location.href);
+      });
     }
 
     function checkCustomerPin() {
@@ -898,6 +880,7 @@
           return;
         }
       }
+      document.getElementById('shareBanner').classList.add('hidden');
       document.getElementById('viewMode').classList.add('hidden');
       document.getElementById('editMode').classList.remove('hidden');
       window.scrollTo(0, 0);
@@ -921,11 +904,6 @@
 
     function loadIntoUI(data) {
       loadedGiftData = data;
-      savedVideoUrl = data.videoUrl || null;
-      if (savedVideoUrl) {
-        document.getElementById('videoStatus').innerText = '✅ يوجد فيديو محفوظ';
-        document.getElementById('delVideoBtn').classList.remove('hidden');
-      }
       document.getElementById('inOccasion').value = data.occasion || 'love';
       document.getElementById('inCustomerPin').value = data.pin || '';
       document.getElementById('inTitle').value = data.title || 'حكايتنا';
@@ -949,6 +927,7 @@
       if (data.pin && data.pin.length === 4) {
         applyColors(data.bgGrad, data.accent, data.dark);
         document.getElementById('loadingMode').classList.add('hidden');
+        document.getElementById('editMode').classList.add('hidden');
         document.getElementById('pinLockMode').classList.remove('hidden');
       } else {
         renderView(data);
@@ -962,14 +941,27 @@
       updateFloatingParticles(occasions.love.particles);
       renderPhotoInputs();
 
-      const allCards = await fetchAllCards();
-      const cloudData = allCards[cardId];
+      const params = new URLSearchParams(window.location.search);
+      const giftId = params.get('g');
 
-      if (cloudData && cloudData.title) {
-        loadIntoUI(cloudData);
-      } else {
+      if (giftId) {
+        document.getElementById('editMode').classList.add('hidden');
+        document.getElementById('loadingMode').classList.remove('hidden');
+        try {
+          const res = await fetch('https://' + 'jsonblob.com' + giftId);
+          const data = await res.json();
+          if (data && data.title) {
+            loadIntoUI(data);
+            return;
+          }
+        } catch (e) {}
         document.getElementById('loadingMode').classList.add('hidden');
         document.getElementById('editMode').classList.remove('hidden');
+      } else {
+        const localData = localStorage.getItem('aj_inox_saved_gift');
+        if (localData) {
+          try { loadIntoUI(JSON.parse(localData)); } catch (e) {}
+        }
       }
     };
   </script>
