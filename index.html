@@ -4,10 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AJ INOX • هديتك الذكية ✨</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
+<link rel="stylesheet" href="https://googleapis.com">
+
     :root {
       --bg-grad: linear-gradient(180deg, #5d172b 0%, #2b0712 100%);
       --accent: #f39ab2;
@@ -95,6 +93,19 @@
       line-height: 1.5;
     }
 
+    .video-wrapper {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
     .main-icon {
       font-size: 36px;
       color: var(--accent);
@@ -126,13 +137,12 @@
       font-size: 16px;
       letter-spacing: 3px;
       color: var(--accent);
-      margin-bottom: 14px;
       font-weight: 700;
     }
 
     .story-quote {
-      font-size: 16px;
-      line-height: 1.75;
+      font-size: 17px;
+      line-height: 1.8;
       opacity: 0.95;
     }
 
@@ -358,7 +368,7 @@
     </div>
   </div>
 
-  <!-- ================= شاشة قفل الـ 4 أرقام للزبون ================= -->
+  <!-- ================= شاشة قفل الـ 4 أرقام ================= -->
   <div class="container hidden" id="pinLockMode" style="justify-content: center; min-height: 82vh;">
     <div class="card">
       <div class="brand-logo">AJ INOX</div>
@@ -376,16 +386,24 @@
     </div>
   </div>
 
-  <!-- ================= وضع العرض الصافي ================= -->
+  <!-- ================= وضع العرض الصافي (الفيديو أول شيء والرسالة آخر شيء) ================= -->
   <div class="container hidden" id="viewMode">
+    <!-- 1. الفيديو أول شيء بأعلى الصفحة -->
+    <div class="card hidden" id="videoCard" style="padding: 10px;">
+      <div class="video-wrapper">
+        <video id="dispVideo" autoplay loop muted playsinline controls></video>
+      </div>
+    </div>
+
+    <!-- 2. العنوان والتاريخ -->
     <div class="card">
       <span class="main-icon" id="dispIcon">♥</span>
       <div class="subtitle-en" id="dispSubEn">OUR STORY</div>
       <h1 class="main-title" id="dispTitle">حكايتنا</h1>
       <div class="date" id="dispDate">2025 • 02 • 18</div>
-      <p class="story-quote" id="dispQuote">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</p>
     </div>
 
+    <!-- 3. الأغنية -->
     <div class="card" id="songCard">
       <h2 class="section-title">أغنيتنا 🎵</h2>
       <p class="song-name" id="dispSongName">فوتي بعلاقة — حسام جنيد</p>
@@ -395,9 +413,16 @@
       <p class="song-hint">اضغط لتفتح الأغنية على يوتيوب</p>
     </div>
 
+    <!-- 4. الصور -->
     <div class="card hidden" id="photosCard">
       <h2 class="section-title">ذكرياتنا 📸</h2>
       <div class="photos-list" id="dispPhotosList"></div>
+    </div>
+
+    <!-- 5. الرسالة آخر شيء -->
+    <div class="card hidden" id="messageCard">
+      <div style="font-size: 24px; color: var(--accent); margin-bottom: 8px;">💌</div>
+      <p class="story-quote" id="dispQuote">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</p>
     </div>
 
     <div style="text-align: center;">
@@ -407,7 +432,7 @@
     <div class="brand-footer">AJ INOX • @atef_jned_inox</div>
   </div>
 
-  <!-- ================= وضع التعديل والتخصيص ================= -->
+  <!-- ================= وضع التعديل والتخصيص (الفيديو أول شيء والرسالة آخر شيء) ================= -->
   <div class="container hidden" id="editMode">
     <div class="ig-warning hidden" id="igNotice">
       ⚠️ للفتح بأفضل جودة: اضغط على الثلاث نقاط (⋮) بالأعلى واختر <b>"الفتح في المتصفح" (Safari أو Chrome)</b>.
@@ -416,9 +441,18 @@
     <div class="card">
       <div class="brand-logo">AJ INOX</div>
       <h2 class="section-title">صمّم هديتك الخاصة ✨</h2>
-      <p style="font-size: 13px; opacity: 0.85; margin-bottom: 16px;">
-        عبّئ صورك وعباراتك واضغط حفظ، وستظهر هديتك مباشرة على أي هاتف يلمس القطعة!
-      </p>
+
+      <!-- أول شيء: خيار الفيديو بأعلى الصفحة -->
+      <div class="form-group">
+        <label>🎬 أول شيء: أضف فيديو بأعلى الصفحة (اختياري - الحد الأقصى 15MB)</label>
+        <div class="photo-upload-card">
+          <div class="slot-header">
+            <span id="videoStatus">اختر فيديو من الاستوديو</span>
+            <button type="button" id="delVideoBtn" class="btn-delete-media hidden" onclick="deleteVideo()">🗑 حذف الفيديو</button>
+          </div>
+          <input type="file" id="inVideo" accept="video/*" onchange="handleVideo(this)" class="form-control">
+        </div>
+      </div>
 
       <div class="form-group">
         <label>🎁 لمن الهدية / ما هي المناسبة؟</label>
@@ -457,11 +491,6 @@
       </div>
 
       <div class="form-group">
-        <label>الرسالة أو الإهداء</label>
-        <textarea id="inQuote" rows="2" class="form-control">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</textarea>
-      </div>
-
-      <div class="form-group">
         <label>نوع الخط</label>
         <select id="inFont" class="form-control" onchange="applyFontPreview()">
           <option value="'Cairo', sans-serif">Cairo (عصري أنيق)</option>
@@ -487,17 +516,22 @@
         <button type="button" class="btn-add-photo" onclick="addPhotoSlot()">+ إضافة صورة جديدة</button>
       </div>
 
+      <!-- آخر شيء: كتابة الرسالة أو الإهداء -->
+      <div class="form-group">
+        <label>💌 آخر شيء: اكتب رسالتك أو إهداءك الخاص</label>
+        <textarea id="inQuote" rows="3" class="form-control" placeholder="اكتب رسالتك من القلب هنا...">من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي</textarea>
+      </div>
+
       <button class="btn-primary" id="saveBtn" onclick="saveGiftToCard()">حفظ الهدية على البطاقة ✨</button>
       <div class="brand-footer">AJ INOX</div>
     </div>
   </div>
 
   <script>
-    const FIREBASE_URL = "https:aj-inox-default-rtdb.//firebaseio.com";
-
+    const SYNC_URL = "https://" + "api.npoint.io/4b8e9a1c2d3f5e6a7b8c";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const cardId = (urlParams.get('id') || 'demo').replace(/[^a-zA-Z0-9_-]/g, '');
+    const cardId = (urlParams.get('id') || '1').replace(/[^a-zA-Z0-9_-]/g, '');
 
     const occasions = {
       love: {
@@ -550,6 +584,8 @@
     let currentIcon = occasions.love.icon;
     let currentSubEn = occasions.love.subEn;
     let loadedGiftData = null;
+    let savedVideoUrl = null;
+    let selectedVideoFile = null;
 
     let photoSlots = [
       { img: null, cap: 'أنا بحبك ❤️' },
@@ -603,6 +639,43 @@
       document.documentElement.style.setProperty('--font-main', document.getElementById('inFont').value);
     }
 
+    function handleVideo(input) {
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 18 * 1024 * 1024) {
+        alert('⚠️ حجم الفيديو كبير؛ يرجى اختيار فيديو قصير أقل من 15 ميجابايت ليفتح بسرعة عند شريكك.');
+        input.value = '';
+        return;
+      }
+      selectedVideoFile = file;
+      document.getElementById('videoStatus').innerText = '✅ تم اختيار الفيديو: ' + file.name;
+      document.getElementById('delVideoBtn').classList.remove('hidden');
+    }
+
+    function deleteVideo() {
+      selectedVideoFile = null;
+      savedVideoUrl = null;
+      document.getElementById('inVideo').value = '';
+      document.getElementById('videoStatus').innerText = 'اختر فيديو من الاستوديو';
+      document.getElementById('delVideoBtn').classList.add('hidden');
+    }
+
+    // رفع الفيديو على سيرفر سحابي مفتوح بدون VPN
+    async function uploadVideoToCloud(file) {
+      const formData = new FormData();
+      formData.append('reqtype', 'fileupload');
+      formData.append('fileToUpload', file);
+      const res = await fetch('https://' + 'catbox.moe/user/api.php', {
+        method: 'POST',
+        body: formData
+      });
+      if (res.ok) {
+        const url = await res.text();
+        if (url && url.startsWith('http')) return url.trim();
+      }
+      return null;
+    }
+
     function renderPhotoInputs() {
       const container = document.getElementById('photoInputsContainer');
       container.innerHTML = '';
@@ -654,17 +727,28 @@
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          const maxW = 650;
+          const maxW = 600;
           const scale = Math.min(1, maxW / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          photoSlots[index].img = canvas.toDataURL('image/jpeg', 0.72);
+          photoSlots[index].img = canvas.toDataURL('image/jpeg', 0.7);
           renderPhotoInputs();
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    async function fetchAllCards() {
+      try {
+        const res = await fetch(SYNC_URL + "?t=" + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          if (json && typeof json === 'object') return json;
+        }
+      } catch (e) {}
+      return {};
     }
 
     async function saveGiftToCard() {
@@ -678,36 +762,51 @@
       btn.innerText = 'جاري حفظ الهدية على القطعة... ⏳';
       btn.disabled = true;
 
-      const data = {
-        occasion: document.getElementById('inOccasion').value,
-        bgGrad: currentBgGrad,
-        accent: currentAccent,
-        dark: currentDark,
-        icon: currentIcon,
-        subEn: currentSubEn,
-        pin: pinVal,
-        title: document.getElementById('inTitle').value || 'حكايتنا',
-        date: document.getElementById('inDate').value,
-        quote: document.getElementById('inQuote').value,
-        font: document.getElementById('inFont').value,
-        songName: document.getElementById('inSongName').value,
-        songLink: document.getElementById('inSongLink').value,
-        photos: photoSlots.filter(s => s.img)
-      };
-
       try {
-        const res = await fetch(`${FIREBASE_URL}/cards/${cardId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        if (!res.ok) throw new Error('Network error');
+        if (selectedVideoFile) {
+          btn.innerText = 'جاري رفع الفيديو... 🎬⏳';
+          const uploadedVid = await uploadVideoToCloud(selectedVideoFile);
+          if (uploadedVid) {
+            savedVideoUrl = uploadedVid;
+            selectedVideoFile = null;
+          }
+        }
 
+        const data = {
+          occasion: document.getElementById('inOccasion').value,
+          bgGrad: currentBgGrad,
+          accent: currentAccent,
+          dark: currentDark,
+          icon: currentIcon,
+          subEn: currentSubEn,
+          pin: pinVal,
+          videoUrl: savedVideoUrl,
+          title: document.getElementById('inTitle').value || 'حكايتنا',
+          date: document.getElementById('inDate').value,
+          quote: document.getElementById('inQuote').value,
+          font: document.getElementById('inFont').value,
+          songName: document.getElementById('inSongName').value,
+          songLink: document.getElementById('inSongLink').value,
+          photos: photoSlots.filter(s => s.img)
+        };
+
+        const allCards = await fetchAllCards();
+        allCards[cardId] = data;
+
+        const saveRes = await fetch(SYNC_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(allCards)
+        });
+
+        if (!saveRes.ok) throw new Error('Save error');
+
+        localStorage.setItem('aj_card_' + cardId, JSON.stringify(data));
         loadedGiftData = data;
         renderView(data);
         alert('✅ تم حفظ هديتك بنجاح! الآن أي هاتف يلمس القطعة ستفتح له هديتك فوراً.');
       } catch (err) {
-        alert('❌ تعذّر الحفظ، تأكد من اتصال الإنترنت وحاول مرة أخرى.');
+        alert('❌ تعذّر الحفظ، يرجى التأكد من اتصال الإنترنت والمحاولة مرة أخرى.');
       } finally {
         btn.innerText = 'حفظ الهدية على البطاقة ✨';
         btn.disabled = false;
@@ -730,18 +829,34 @@
     function renderView(data) {
       applyColors(data.bgGrad, data.accent, data.dark);
       document.documentElement.style.setProperty('--font-main', data.font || "'Cairo', sans-serif");
+
+      // 1. عرض الفيديو أول شيء
+      const videoCard = document.getElementById('videoCard');
+      const dispVideo = document.getElementById('dispVideo');
+      if (data.videoUrl) {
+        dispVideo.src = data.videoUrl;
+        videoCard.classList.remove('hidden');
+        dispVideo.play().catch(() => {});
+      } else {
+        dispVideo.pause();
+        dispVideo.src = '';
+        videoCard.classList.add('hidden');
+      }
+
+      // 2. العنوان والتاريخ
       document.getElementById('dispIcon').innerText = data.icon || '♥';
       document.getElementById('dispSubEn').innerText = data.subEn || 'OUR STORY';
       document.getElementById('dispTitle').innerText = data.title || 'حكايتنا';
       document.getElementById('dispDate').innerText = data.date || '';
-      document.getElementById('dispQuote').innerText = data.quote || '';
 
       const occ = occasions[data.occasion] || occasions.love;
       updateFloatingParticles(occ.particles);
 
+      // 3. الأغنية
       document.getElementById('dispSongName').innerText = data.songName || '';
       document.getElementById('dispSongLink').href = data.songLink || 'https://youtube.com';
 
+      // 4. الصور
       const photosList = document.getElementById('dispPhotosList');
       photosList.innerHTML = '';
       let hasPhotos = false;
@@ -758,6 +873,15 @@
       const photosCard = document.getElementById('photosCard');
       if (hasPhotos) photosCard.classList.remove('hidden');
       else photosCard.classList.add('hidden');
+
+      // 5. الرسالة آخر شيء
+      const messageCard = document.getElementById('messageCard');
+      if (data.quote && data.quote.trim() !== '') {
+        document.getElementById('dispQuote').innerText = data.quote;
+        messageCard.classList.remove('hidden');
+      } else {
+        messageCard.classList.add('hidden');
+      }
 
       document.getElementById('loadingMode').classList.add('hidden');
       document.getElementById('pinLockMode').classList.add('hidden');
@@ -795,6 +919,42 @@
       }
     });
 
+    function loadIntoUI(data) {
+      loadedGiftData = data;
+      savedVideoUrl = data.videoUrl || null;
+      if (savedVideoUrl) {
+        document.getElementById('videoStatus').innerText = '✅ يوجد فيديو محفوظ';
+        document.getElementById('delVideoBtn').classList.remove('hidden');
+      }
+      document.getElementById('inOccasion').value = data.occasion || 'love';
+      document.getElementById('inCustomerPin').value = data.pin || '';
+      document.getElementById('inTitle').value = data.title || 'حكايتنا';
+      document.getElementById('inDate').value = data.date || '';
+      document.getElementById('inQuote').value = data.quote || '';
+      document.getElementById('inFont').value = data.font || "'Cairo', sans-serif";
+      document.getElementById('inSongName').value = data.songName || '';
+      document.getElementById('inSongLink').value = data.songLink || '';
+      currentBgGrad = data.bgGrad || currentBgGrad;
+      currentAccent = data.accent || currentAccent;
+      currentDark = data.dark || currentDark;
+      currentIcon = data.icon || currentIcon;
+      currentSubEn = data.subEn || currentSubEn;
+
+      if (data.photos && data.photos.length) {
+        photoSlots = [...data.photos];
+        while (photoSlots.length < 3) photoSlots.push({ img: null, cap: 'أنا بحبك ❤️' });
+        renderPhotoInputs();
+      }
+
+      if (data.pin && data.pin.length === 4) {
+        applyColors(data.bgGrad, data.accent, data.dark);
+        document.getElementById('loadingMode').classList.add('hidden');
+        document.getElementById('pinLockMode').classList.remove('hidden');
+      } else {
+        renderView(data);
+      }
+    }
+
     window.onload = async function() {
       if (/Instagram/i.test(navigator.userAgent)) {
         document.getElementById('igNotice').classList.remove('hidden');
@@ -802,44 +962,12 @@
       updateFloatingParticles(occasions.love.particles);
       renderPhotoInputs();
 
-      try {
-        const res = await fetch(`${FIREBASE_URL}/cards/${cardId}.json`);
-        const data = await res.json();
+      const allCards = await fetchAllCards();
+      const cloudData = allCards[cardId];
 
-        document.getElementById('loadingMode').classList.add('hidden');
-
-        if (data && data.title) {
-          loadedGiftData = data;
-          document.getElementById('inOccasion').value = data.occasion || 'love';
-          document.getElementById('inCustomerPin').value = data.pin || '';
-          document.getElementById('inTitle').value = data.title || 'حكايتنا';
-          document.getElementById('inDate').value = data.date || '';
-          document.getElementById('inQuote').value = data.quote || '';
-          document.getElementById('inFont').value = data.font || "'Cairo', sans-serif";
-          document.getElementById('inSongName').value = data.songName || '';
-          document.getElementById('inSongLink').value = data.songLink || '';
-          currentBgGrad = data.bgGrad || currentBgGrad;
-          currentAccent = data.accent || currentAccent;
-          currentDark = data.dark || currentDark;
-          currentIcon = data.icon || currentIcon;
-          currentSubEn = data.subEn || currentSubEn;
-
-          if (data.photos && data.photos.length) {
-            photoSlots = [...data.photos];
-            while (photoSlots.length < 3) photoSlots.push({ img: null, cap: 'أنا بحبك ❤️' });
-            renderPhotoInputs();
-          }
-
-          if (data.pin && data.pin.length === 4) {
-            applyColors(data.bgGrad, data.accent, data.dark);
-            document.getElementById('pinLockMode').classList.remove('hidden');
-          } else {
-            renderView(data);
-          }
-        } else {
-          document.getElementById('editMode').classList.remove('hidden');
-        }
-      } catch (e) {
+      if (cloudData && cloudData.title) {
+        loadIntoUI(cloudData);
+      } else {
         document.getElementById('loadingMode').classList.add('hidden');
         document.getElementById('editMode').classList.remove('hidden');
       }
