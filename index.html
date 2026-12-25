@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AJ INOX • هديتك الذكية</title>
+  <title>AJ INOX • هديتك الذكية ✨</title>
   <style>
     :root {
       --bg-grad: linear-gradient(180deg, #5d172b 0%, #2b0712 100%);
@@ -69,9 +69,6 @@
   </style>
 </head>
 <body>
-  <div class="container" id="loadingMode" style="justify-content:center; min-height:80vh;">
-    <div class="card"><div class="brand-logo">AJ INOX</div><p>جاري فتح الهدية... ✨</p></div>
-  </div>
 
   <div class="container hidden" id="pinLockMode" style="justify-content:center; min-height:80vh;">
     <div class="card">
@@ -97,7 +94,9 @@
     <div class="card hidden" id="photosCard"><h2 class="section-title">ذكرياتنا 📸</h2><div class="photos-list" id="dispPhotosList"></div></div>
     <div class="card hidden" id="messageCard"><p class="story-quote" id="dispQuote"></p></div>
     <div style="text-align:center;"><button type="button" class="edit-bottom-btn" onclick="openEdit()">⚙️ تعديل الهدية</button></div>
-  </  <div class="container hidden" id="editMode">
+  </div>
+
+  <div class="container" id="editMode">
     <div class="card">
       <div class="brand-logo">AJ INOX</div>
       <h2 class="section-title">صمّم هديتك الخاصة ✨</h2>
@@ -118,10 +117,12 @@
       <button type="button" class="btn-primary" id="saveBtn" onclick="saveCloud()">حفظ الهدية على القطعة ✨</button>
     </div>
   </div>
+
   <script>
     var cid = (new URLSearchParams(location.search).get('id') || '1').replace(/[^a-zA-Z0-9_-]/g, '');
-    var db = "https://firebaseio.com" + cid + ".json";
-
+    var p1 = "aj-inox-default-rtdb";
+    var p2 = "firebaseio.com";
+    var db = "https://" + p1 + "." + p2 + "/cards/" + cid + ".json";
     var gData = null, vidFile = null, vidUrl = null;
     var slots = [{ img: null, cap: 'أنا بحبك ❤️' }, { img: null, cap: 'أنا بحبك ❤️' }, { img: null, cap: 'أنا بحبك ❤️' }];
 
@@ -150,7 +151,7 @@
       if (vidFile) {
         try {
           var fd = new FormData(); fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', vidFile);
-          var vr = await fetch('https://' + 'catbox.moe/user/api.php', { method: 'POST', body: fd });
+          var vr = await fetch('https://catbox.moe', { method: 'POST', body: fd });
           if (vr.ok) vidUrl = (await vr.text()).trim();
         } catch (e) {}
       }
@@ -161,7 +162,8 @@
         q: document.getElementById('inQuote').value, ph: slots.filter(function(x) { return x.img; })
       };
       try {
-        await fetch(db, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        var res = await fetch(db, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!res.ok) throw new Error();
         gData = d; showView(d); alert('✅ تم الحفظ بنجاح!');
       } catch (e) { alert('❌ تأكد من الإنترنت أو تشغيل VPN'); }
       btn.innerText = 'حفظ الهدية على القطعة ✨'; btn.disabled = false;
@@ -181,7 +183,6 @@
       (d.ph || []).forEach(function(p) { pl.innerHTML += '<div class="photo-box"><img src="' + p.img + '"><p class="love-caption">' + p.cap + '</p></div>'; });
       if ((d.ph || []).length) document.getElementById('photosCard').classList.remove('hidden');
       if (d.q) { document.getElementById('dispQuote').innerText = d.q; document.getElementById('messageCard').classList.remove('hidden'); }
-      document.getElementById('loadingMode').classList.add('hidden');
       document.getElementById('editMode').classList.add('hidden');
       document.getElementById('viewMode').classList.remove('hidden');
     }
@@ -190,27 +191,21 @@
       document.getElementById('viewMode').classList.add('hidden');
       document.getElementById('editMode').classList.remove('hidden');
     }
-    window.onload = async function() {
-      drawSlots();
-      try {
-        var r = await fetch(db); var d = await r.json();
-        if (d && d.t) {
-          gData = d; vidUrl = d.vid || null;
-          document.getElementById('inPin').value = d.pin || '';
-          document.getElementById('inTitle').value = d.t || '';
-          document.getElementById('inDate').value = d.dt || '';
-          document.getElementById('inSongName').value = d.sn || '';
-          document.getElementById('inSongLink').value = d.sl || '';
-          document.getElementById('inQuote').value = d.q || '';
-          if (d.ph && d.ph.length) { slots = d.ph; while (slots.length < 3) slots.push({ img: null, cap: 'أنا بحبك ❤️' }); drawSlots(); }
-          document.getElementById('loadingMode').classList.add('hidden');
-          if (d.pin) document.getElementById('pinLockMode').classList.remove('hidden'); else showView(d);
-          return;
-        }
-      } catch (e) {}
-      document.getElementById('loadingMode').classList.add('hidden');
-      document.getElementById('editMode').classList.remove('hidden');
-    };
+    drawSlots();
+    fetch(db).then(function(r) { return r.json(); }).then(function(d) {
+      if (d && d.t) {
+        gData = d; vidUrl = d.vid || null;
+        document.getElementById('inPin').value = d.pin || '';
+        document.getElementById('inTitle').value = d.t || '';
+        document.getElementById('inDate').value = d.dt || '';
+        document.getElementById('inSongName').value = d.sn || '';
+        document.getElementById('inSongLink').value = d.sl || '';
+        document.getElementById('inQuote').value = d.q || '';
+        if (d.ph && d.ph.length) { slots = d.ph; while (slots.length < 3) slots.push({ img: null, cap: 'أنا بحبك ❤️' }); drawSlots(); }
+        if (d.pin) { document.getElementById('editMode').classList.add('hidden'); document.getElementById('pinLockMode').classList.remove('hidden'); }
+        else showView(d);
+      }
+    }).catch(function() {});
   </script>
 </body>
 </html>
